@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Carving Learning - Beginner Friendly</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .beginner-tip {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffd700;
+        }
+
+        .topics {
+            display: grid;
+            gap: 20px;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .topic-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+        }
+
+        .topic-title {
+            font-size: 1.5em;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .expand-btn {
+            margin-left: auto;
+            font-size: 1.5em;
+            color: #667eea;
+            transition: transform 0.3s;
+        }
+
+        .expand-btn.open {
+            transform: rotate(180deg);
+        }
+
+        .topic-content {
+            display: none;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .topic-content.show {
+            display: block;
+        }
+
+        .concept {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .concept-title {
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .concept-explanation {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .example-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 8px;
+        }
+
+        .example-text {
+            color: #856404;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+
+        .analogy-box {
+            background: #d1ecf1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .analogy-title {
+            font-weight: bold;
+            color: #0c5460;
+            margin-bottom: 8px;
+        }
+
+        .analogy-text {
+            color: #0c5460;
+        }
+
+        .key-point {
+            background: #d4edda;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #28a745;
+        }
+
+        .key-point-text {
+            color: #155724;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.6em;
+            }
+            
+            .topic-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 File Carving - Simple Guide for Beginners</h1>
+            <p>Understanding Deleted File Recovery Step by Step</p>
+        </div>
+
+        <div class="beginner-tip">
+            <strong>💡 How to use this guide:</strong> Click on any topic below to expand it. Read through each concept slowly. The examples and analogies will help you understand better!
+        </div>
+
+        <div class="topics">
+            <!-- Topic 1: What is File Carving? -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggleTopic('topic1')">
+                    <div class="topic-icon">🎯</div>
+                    <div class="topic-title">What is File Carving?</div>
+                    <div class="expand-btn" id="btn-topic1">▼</div>
+                </div>
+                <div class="topic-content" id="topic1">
+                    <div class="concept">
+                        <div class="concept-title">The Basic Idea</div>
+                        <div class="concept-explanation">
+                            Imagine you delete a photo from your phone. It disappears from your gallery, right? But the actual photo data is still on your phone's storage! File carving is like a detective that searches through your storage to find and recover that "deleted" photo.
+                        </div>
+                        <div class="analogy-box">
+                            <div class="analogy-title">🏠 Real-Life Analogy:</div>
+                            <div class="analogy-text">
+                                Think of your storage disk as a huge library. When you "delete" a file, you're just removing the index card that tells you where the book is. The book itself is still on the shelf! File carving is like walking through every shelf to find books without using the index cards.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Why Does This Work?</div>
+                        <div class="concept-explanation">
+                            When you delete a file, your computer only removes the "address" or "pointer" to that file. The actual data stays on the disk until new data overwrites it. This is why recovery is possible!
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-text">
+                                ⭐ Key Point: Deleted ≠ Gone Forever. The data remains until overwritten by new files.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 2: File Signatures (Magic Numbers) -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggleTopic('topic2')">
+                    <div class="topic-icon">🔢</div>
+                    <div class="topic-title">File Signatures (The Secret IDs)</div>
+                    <div class="expand-btn" id="btn-topic2">▼</div>
+                </div>
+                <div class="topic-content" id="topic2">
+                    <div class="concept">
+                        <div class="concept-title">What is a File Signature?</div>
+                        <div class="concept-explanation">
+                            Every file type has a unique "signature" or "magic number" at its beginning - like a secret ID card. A JPEG image always starts with specific bytes, a PDF always starts with different bytes, etc.
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">📷 Example - JPEG Files:</div>
+                            <div class="example-text">
+                                Every JPEG image starts with: FF D8 FF<br>
+                                Every JPEG image ends with: FF D9<br><br>
+                                So when we scan data, if we find "FF D8 FF", we know a JPEG might be starting there!
+                            </div>
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">📄 Example - PDF Files:</div>
+                            <div class="example-text">
+                                Every PDF starts with: %PDF (or in hex: 25 50 44 46)<br>
+                                This is like the PDF's fingerprint!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">How We Use Signatures</div>
+                        <div class="concept-explanation">
+                            Our file carving tool will:
+                            <br>1. Scan through the disk byte by byte
+                            <br>2. Look for these special signatures
+                            <br>3. When found, extract the data between the start and end signatures
+                            <br>4. Save it as a recovered file!
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-text">
+                                ⭐ This is called "Signature-Based Carving" - finding files by their unique signatures!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 3: How the Tool Works -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggleTopic('topic3')">
+                    <div class="topic-icon">⚙️</div>
+                    <div class="topic-title">How Your Tool Will Work</div>
+                    <div class="expand-btn" id="btn-topic3">▼</div>
+                </div>
+                <div class="topic-content" id="topic3">
+                    <div class="concept">
+                        <div class="concept-title">Step 1: Input Module</div>
+                        <div class="concept-explanation">
+                            This part reads the disk or disk image (a copy of a hard drive). Think of it as opening a huge file to examine.
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">What it does:</div>
+                            <div class="example-text">
+                                - Opens the disk image file<br>
+                                - Reads it in chunks (not all at once - that would use too much memory!)<br>
+                                - Prepares data for scanning
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Step 2: Scanning Engine</div>
+                        <div class="concept-explanation">
+                            This is the "detective" that searches through all the data looking for file signatures.
+                        </div>
+                        <div class="analogy-box">
+                            <div class="analogy-title">🔍 Like a Word Search:</div>
+                            <div class="analogy-text">
+                                Imagine you have a page full of random letters. You're searching for the word "HELLO". The scanning engine does the same thing, but it's searching for file signatures in the disk data!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Step 3: Extraction Module</div>
+                        <div class="concept-explanation">
+                            When a signature is found, this module "carves out" (extracts) the file data.
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">How it works:</div>
+                            <div class="example-text">
+                                1. Found JPEG start (FF D8 FF) at position 1000<br>
+                                2. Find JPEG end (FF D9) at position 15000<br>
+                                3. Extract all data between positions 1000-15000<br>
+                                4. Save as recovered_image_001.jpg
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Step 4: Validation Module</div>
+                        <div class="concept-explanation">
+                            This checks if the recovered file is actually valid and not corrupted. Sometimes we find signatures that don't belong to real files (false positives).
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-text">
+                                ⭐ Validation ensures we only keep real, working files!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 4: Programming & Tools -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggleTopic('topic4')">
+                    <div class="topic-icon">💻</div>
+                    <div class="topic-title">What You'll Use to Build It</div>
+                    <div class="expand-btn" id="btn-topic4">▼</div>
+                </div>
+                <div class="topic-content" id="topic4">
+                    <div class="concept">
+                        <div class="concept-title">Python - Your Main Language</div>
+                        <div class="concept-explanation">
+                            Python is perfect for this project because it's easy to learn and has great libraries for working with files.
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">Python Libraries You'll Use:</div>
+                            <div class="example-text">
+                                • struct - To read binary data<br>
+                                • os - To handle files and folders<br>
+                                • re - To search for patterns (signatures)<br>
+                                • hashlib - To validate files with checksums
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Hex Editor - To See the Data</div>
+                        <div class="concept-explanation">
+                            A hex editor lets you see the actual bytes in a file. This helps you understand file signatures and test your tool.
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">Recommended Tools:</div>
+                            <div class="example-text">
+                                • HxD (Windows) - Free and easy<br>
+                                • 010 Editor - Professional grade<br>
+                                • hexdump (Linux/Mac) - Command line tool
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Existing Tools to Learn From</div>
+                        <div class="concept-explanation">
+                            Before building your own, study how these existing tools work:
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">Tools to Try:</div>
+                            <div class="example-text">
+                                1. Foremost - Simple, open-source carving tool<br>
+                                2. Scalpel - Improved version of Foremost<br>
+                                3. PhotoRec - Recovers photos and documents<br><br>
+                                Install these, try recovering files, see how they work!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 5: Key Algorithms -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggleTopic('topic5')">
+                    <div class="topic-icon">🧮</div>
+                    <div class="topic-title">Search Algorithms (Made Simple)</div>
+                    <div class="expand-btn" id="btn-topic5">▼</div>
+                </div>
+                <div class="topic-content" id="topic5">
+                    <div class="concept">
+                        <div class="concept-title">Simple Linear Search</div>
+                        <div class="concept-explanation">
+                            The easiest method: check every byte one by one to see if it matches your signature.
+                        </div>
+                        <div class="analogy-box">
+                            <div class="analogy-title">📖 Like Reading a Book:</div>
+                            <div class="analogy-text">
+                                You read word by word looking for a specific phrase. Simple but slow for large disks.
+                            </div>
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-text">
+                                ⭐ Start with this! It's simple and works. You can optimize later.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">KMP Algorithm (Advanced)</div>
+                        <div class="concept-explanation">
+                            A smarter way to search that skips unnecessary comparisons. Don't worry about understanding this fully at first - you can use the simple method and optimize later!
+                        </div>
+                        <div class="analogy-box">
+                            <div class="analogy-title">🎯 Smart Skipping:</div>
+                            <div class="analogy-text">
+                                Imagine searching for "AAAB" in "AAAAAB". After checking "AAA", instead of starting over at position 2, KMP knows to jump ahead because it remembers what it already checked.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 6: Important Terms -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggleTopic('topic6')">
+                    <div class="topic-icon">📚</div>
+                    <div class="topic-title">Important Words to Know</div>
+                    <div class="expand-btn" id="btn-topic6">▼</div>
+                </div>
+                <div class="topic-content" id="topic6">
+                    <div class="concept">
+                        <div class="concept-title">Disk Image</div>
+                        <div class="concept-explanation">
+                            A complete copy of a hard drive saved as a file. Like taking a photograph of the entire disk.
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">Why use disk images?</div>
+                            <div class="example-text">
+                                • Preserves original evidence<br>
+                                • Can be analyzed multiple times<br>
+                                • Safer than working on real disk
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Unallocated Space</div>
+                        <div class="concept-explanation">
+                            Areas of the disk not currently used by any file. This is where deleted file data lives!
+                        </div>
+                        <div class="analogy-box">
+                            <div class="analogy-title">🏠 Parking Lot Analogy:</div>
+                            <div class="analogy-text">
+                                Think of your disk as a parking lot. Unallocated space is like empty parking spots. When a car (file) leaves, the spot becomes empty but might have traces (oil stains) of what was there.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">False Positive</div>
+                        <div class="concept-explanation">
+                            When your tool thinks it found a file signature, but it's not actually a file - just random data that looks like a signature.
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">Example:</div>
+                            <div class="example-text">
+                                You find "FF D8 FF" (JPEG signature) but when you extract the data, it's not a real image - just coincidence that those bytes appeared together.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Fragmentation</div>
+                        <div class="concept-explanation">
+                            When a file is split into pieces stored in different locations on the disk. This makes recovery harder!
+                        </div>
+                        <div class="analogy-box">
+                            <div class="analogy-title">📄 Torn Pages:</div>
+                            <div class="analogy-text">
+                                Imagine a book with pages scattered across different shelves. You need to find all the pieces and put them in the right order. That's fragmentation!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 7: Why This Project Matters -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggleTopic('topic7')">
+                    <div class="topic-icon">🎯</div>
+                    <div class="topic-title">Why Is This Important?</div>
+                    <div class="expand-btn" id="btn-topic7">▼</div>
+                </div>
+                <div class="topic-content" id="topic7">
+                    <div class="concept">
+                        <div class="concept-title">Criminal Investigations</div>
+                        <div class="concept-explanation">
+                            Police and investigators use file carving to recover deleted evidence from criminals' computers.
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">Real-world scenario:</div>
+                            <div class="example-text">
+                                A suspect deletes incriminating documents. Forensic experts use file carving to recover those deleted files and use them as evidence in court.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Data Recovery Services</div>
+                        <div class="concept-explanation">
+                            When someone accidentally deletes important files (family photos, work documents), recovery tools can save the day!
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-text">
+                                ⭐ Your tool could help people recover precious memories or important work!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Cybersecurity Incident Response</div>
+                        <div class="concept-explanation">
+                            When hackers attack, they often delete logs and evidence. File carving helps security teams recover that data to understand what happened.
+                        </div>
+                        <div class="example-box">
+                            <div class="example-title">Common use:</div>
+                            <div class="example-text">
+                                After a data breach, the company needs to know:<br>
+                                • What files did hackers access?<br>
+                                • What malware did they use?<br>
+                                • What did they delete to cover tracks?<br><br>
+                                File carving helps answer these questions!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 8: Your Project Plan -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggleTopic('topic8')">
+                    <div class="topic-icon">📋</div>
+                    <div class="topic-title">How to Build Your Tool (Step by Step)</div>
+                    <div class="expand-btn" id="btn-topic8">▼</div>
+                </div>
+                <div class="topic-content" id="topic8">
+                    <div class="concept">
+                        <div class="concept-title">Week 1: Learn & Prepare</div>
+                        <div class="concept-explanation">
+                            <strong>Days 1-2:</strong> Understand file signatures<br>
+                            • Download a hex editor<br>
+                            • Open different file types (JPG, PDF, PNG)<br>
+                            • See their signatures yourself!<br><br>
+
+                            <strong>Days 3-4:</strong> Try existing tools<br>
+                            • Install Foremost or PhotoRec<br>
+                            • Create test files, delete them<br>
+                            • Try to recover them<br><br>
+
+                            <strong>Days 5-7:</strong> Learn Python basics<br>
+                            • File I/O (reading/writing files)<br>
+                            • Working with binary data<br>
+                            • Basic pattern matching
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Week 2-3: Build Basic Version</div>
+                        <div class="concept-explanation">
+                            <strong>Start Simple:</strong><br>
+                            1. Create a program that reads a file byte by byte<br>
+                            2. Search for ONE signature (e.g., JPEG: FF D8 FF)<br>
+                            3. When found, extract data until footer (FF D9)<br>
+                            4. Save as recovered file<br><br>
+
+                            <strong>Test It:</strong><br>
+                            • Create a test file with a JPEG hidden in it<br>
+                            • Run your tool<br>
+                            • See if it recovers the JPEG!
+                        </div>
+                        <div class="key-point">
+                            <div class="key-point-text">
+                                ⭐ Don't try to build everything at once! Start with recovering just ONE file type.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Week 4: Improve & Document</div>
+                        <div class="concept-explanation">
+                            <strong>Add more features:</strong><br>
+                            • Support multiple file types (PDF, PNG, ZIP)<br>
+                            • Create a signature database<br>
+                            • Add validation to check if recovered files work<br>
+                            • Create a simple UI or command-line interface<br><br>
+
+                            <strong>Document everything:</strong><br>
+                            • How your tool works<br>
+                            • What file types it supports<br>
+                            • Test results<br>
+                            • Challenges you faced
+                        </div>
+                    </div>
+
+                    <div class="concept">
+                        <div class="concept-title">Tips for Success</div>
+                        <div class="example-box">
+                            <div class="example-title">💡 Important Advice:</div>
+                            <div class="example-text">
+                                1. Start VERY simple - recover one file type first<br>
+                                2. Test on small files before large disk images<br>
+                                3. Ask your mentor questions when stuck<br>
+                                4. Google error messages - others have faced them too!<br>
+                                5. Keep a daily journal of what you learned<br>
+                                6. Don't worry about perfect code - working code first!<br>
+                                7. Comment your code so you remember what it does
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTopic(topicId) {
+            const content = document.getElementById(topicId);
+            const btn = document.getElementById('btn-' + topicId);
+            
+            if (content.classList.contains('show')) {
+                content.classList.remove('show');
+                btn.classList.remove('open');
+            } else {
+                content.classList.add('show');
+                btn.classList.add('open');
+            }
+        }
+    </script>
+</body>
+</html>
